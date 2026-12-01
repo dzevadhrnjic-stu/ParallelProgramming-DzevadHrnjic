@@ -2,7 +2,7 @@
 
 ### CPU - OpenMP
 
-##Results
+## Results
 
 ![CPU OpenMP benchmark output](screenshots/CPURun.png)
 
