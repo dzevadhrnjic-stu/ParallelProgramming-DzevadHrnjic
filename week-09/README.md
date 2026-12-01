@@ -2,13 +2,13 @@
 
 ### CPU - OpenMP
 
-## Results
-
 ![CPU OpenMP benchmark output](screenshots/CPURun.png)
 
 ### Dedicated GPU - OpenCL
 
 ![AMD RX 570 OpenCL benchmark output](screenshots/DedicatedGPURun.png)
+
+## Results
 
 I ran BabelStream on the CPU with OpenMP and on the AMD graphics card with
 OpenCL. I used double precision, 100 iterations, and an array size of 268.4 MB
@@ -23,8 +23,6 @@ For the CPU test, I used the OpenMP Makefile from the Chapter9 BabelStream
 repository. I ran the OpenCL test with the course code in `week-09/ocl`. I had
 to run the GPU test in Windows because WSL did not detect a usable OpenCL
 device.
-
-## Results
 
 The table shows the measured bandwidth in MB/s. The last column compares the
 GPU result with the CPU result.
