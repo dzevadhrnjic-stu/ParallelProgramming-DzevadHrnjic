@@ -2,6 +2,8 @@
 
 ### CPU - OpenMP
 
+##Results
+
 ![CPU OpenMP benchmark output](screenshots/CPURun.png)
 
 ### Dedicated GPU - OpenCL
