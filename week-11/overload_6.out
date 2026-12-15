@@ -1,0 +1,6 @@
+Job ID: 6
+Requested: 1 CPUs
+Running stress on 1 cores
+Started at Tue Dec 15 03:00:32 PM UTC 2026
+/var/spool/slurm/d/job00006/slurm_script: line 13: stress: command not found
+Finished at Tue Dec 15 03:00:32 PM UTC 2026
