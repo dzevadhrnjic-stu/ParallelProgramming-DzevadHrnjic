@@ -1,0 +1,7 @@
+# Large generated data - do not commit (GitHub 100 MB limit)
+temperature_data.csv
+*.dat
+file_generator
+gen
+Example_0*/version[0-9]
+hints_check/print_hints

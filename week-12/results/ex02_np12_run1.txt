@@ -1,0 +1,12 @@
+=== VERSION 2: MPI-IO INDEPENDENT ===
+Processes: 12
+Total records: 15000000
+Records per process: 1250000
+TIMING RESULTS:
+  Read time:    2.4172 seconds
+  Compute time: 0.0039 seconds
+  Write time:   0.8160 seconds
+  Total time:   3.2256 seconds
+PERFORMANCE:
+  Data written: 343.32 MB
+  Write bandwidth: 420.74 MB/s

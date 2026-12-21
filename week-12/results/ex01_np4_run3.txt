@@ -1,0 +1,12 @@
+=== VERSION 1: SERIAL I/O ===
+Processes: 4
+Total records: 15000000
+Records per process: 3750000
+TIMING RESULTS:
+  Read time:    11.3176 seconds
+  Compute time: 0.0118 seconds
+  Write time:   0.3063 seconds
+  Total time:   12.0791 seconds
+PERFORMANCE:
+  Data written: 343.32 MB
+  Write bandwidth: 1120.93 MB/s

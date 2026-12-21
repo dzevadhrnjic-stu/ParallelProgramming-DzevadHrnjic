@@ -1,0 +1,16 @@
+=== VERSION 3: MPI-IO COLLECTIVE + HINTS ===
+Processes: 8
+Total records: 15000000
+Records per process: 1875000
+Hints applied: collective_buffering=true, aggregators=4
+TIMING RESULTS:
+  Read time:      3.1513 seconds
+  Compute time:   0.0052 seconds
+  Write time:     2.1281 seconds (max)
+                  0.1384 seconds (min)
+                  1.1783 seconds (avg)
+  Write variance: 1.9897 seconds
+  Total time:     4.0046 seconds
+PERFORMANCE:
+  Data written: 343.32 MB
+  Write bandwidth: 161.33 MB/s
