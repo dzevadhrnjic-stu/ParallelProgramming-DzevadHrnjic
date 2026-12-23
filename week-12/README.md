@@ -1,14 +1,13 @@
 # Lab 12: File Operations for a Parallel World
 
-## Setup of PC
+## PC
 
 - CPU: AMD Ryzen 5 5500 (6 cores / 12 threads), 16 GB RAM
 - Ubuntu, SSD with ext4
-- Open MPI 5.0.10, gcc 15.2.0
 
-## Generating the dataset
+## Generating document 
 
-First I compiled and ran `file_generator.c` without CLI arguments. I ran it in the `week-12` folder, so the examples can find the file at `../temperature_data.csv`:
+I ran `file_generator.c` without CLI arguments, in the `week-12` folder, so the examples can find the file at `../temperature_data.csv`:
 
 ```bash
 gcc -O2 -o file_generator file_generator.c -lm
@@ -25,7 +24,7 @@ I ran Example_01, Example_02 and Example_03 with 1, 2, 4, 6, 8 and 12 processes,
 mpirun --bind-to none --oversubscribe -n 12 ./version1
 ```
 
-I needed `--oversubscribe` because Open MPI allows only 6 processes by default (one per physical core).
+I needed `--oversubscribe` because Open MPI allows only 6 processes by default.
 
 ## Results
 
@@ -53,7 +52,7 @@ I needed `--oversubscribe` because Open MPI allows only 6 processes by default (
 
 ### Screenshots (12 processes)
 
-The screenshots are from becasue I run the separately.
+I ran each example separately to capture these screenshots.
 
 ![Example_01 with 12 processes](screenshots/ex01-np12.png)
 
@@ -67,7 +66,7 @@ The screenshots are from becasue I run the separately.
 
 The main difference between the executions is who is reading from the file and who is writing to the file.
 
-**Example_01:** only rank 0 reads the CSV and sends the data to the other processes with `MPI_Scatter`. Then it collects everything with `MPI_Gather` and writes it to the file with `fwrite`. While rank 0 is reading and writing, the other processes are just waiting. This is the "Rank 0" strategy from the lecture.
+**Example_01:** only rank 0 reads the CSV and sends the data to the other processes with `MPI_Scatter`. Then it collects everything with `MPI_Gather` and writes it to the file with `fwrite`. While rank 0 is reading and writing, the other processes are just waiting.
 
 **Example_02:** every process reads only its own part of the CSV, so there is no `MPI_Scatter` and no `MPI_Gather`. All processes open the same output file with `MPI_File_open`, and each one writes its part at its own offset with `MPI_File_write_at`, without waiting for the others.
 
@@ -78,7 +77,7 @@ The main difference between the executions is who is reading from the file and w
 - Example_01 does not get faster with more processes. It stays at about 12 s, and with 8 and 12 processes it is slower (23 s).
 - Example_02 and Example_03 get faster with more processes: from 11 s with 1 process to 2.8 s with 6 processes. With 12 processes they are faster than Example_01 - 3.2 s vs 23 s.
 - After 6 processes there is no more speedup, because my CPU has only 6 real cores.
-- Most of the time is reading the CSV, and computing takes less than 0.05 s. This program is limited by I/O and not by computation.
+- Most of the time is reading the CSV, and computing takes less than 0.05 s. This program is limited by I/O.
 - Example_02 and Example_03 have almost the same times.
 
 ## 3. Why is there a drastic difference between Example_01 and Example_02/Example_03?
@@ -87,9 +86,7 @@ Because in Example_01 everything goes through rank 0:
 
 - Rank 0 reads all 15M records alone while the other processes just wait.
 - In Example_02/03 every process reads only its own part, so with 6 processes the reading goes from 11.6 s down to 2.3 s.
-- Memory bottleneck is that rank 0 must keep the data of all processes in memory. It is called "memory wall": with bigger data or thousands of processes, one process does not have enough memory.
-- All the data goes from rank 0 to the others and then back again, and rank 0 becomes bottleneck.
-- Only one process writes.
+- Memory bottleneck is that rank 0 must keep the data of all processes in memory.
 
 In Example_02/03 there is no Scatter and no Gather. Every process holds only its own data and all processes read and write at the same time.
 
@@ -125,6 +122,6 @@ On my PC **Example_02 was a little better**. The total time is almost the same, 
 
 **When Example_03 is better:**
 
-- On a cluster with many nodes and a parallel filesystem (Lustre, GPFS). If thousands of processes write independently, they all fight for the same file. Collective I/O with a few aggregators solves this.
+- On a cluster with many nodes and a parallel filesystem. If thousands of processes write independently, they all fight for the same file. Collective I/O with a few aggregators solves this.
 - When each process writes many small or non-continuous pieces, for example parts of a 2D grid (like Example_04). Collective buffering then joins them into big writes.
 - When the hints can be set for the real hardware (number of aggregators, buffer size, striping).
